@@ -3,28 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FitTrack - Sports & Fitness</title>
+  <title>FitTrack - Premium Sports & Fitness Activity Explorer</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Using FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
 
   <div class="container">
 
-    <h1>💪 FitTrack Sports & Fitness</h1>
+    <header>
+      <h1>FitTrack<span style="color: var(--primary);">.</span></h1>
+      <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </header>
 
-    <!-- SEARCH BOX -->
-    <div class="search-box">
-      <input
-        type="text"
-        id="search"
-        placeholder="Search exercise (e.g. push-up, squat)"
-      />
-      <button id="btn">Search</button>
+    <!-- CONTROLS -->
+    <div class="controls-area">
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          id="search"
+          placeholder="Search exercise (e.g. push-up, squat)"
+        />
+      </div>
+
+      <div class="filter-group">
+        <select id="filterDifficulty">
+          <option value="all">All Difficulty</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="expert">Expert</option>
+        </select>
+
+        <select id="sortAlpha">
+          <option value="none">Sort: Default</option>
+          <option value="asc">Name: A - Z</option>
+          <option value="desc">Name: Z - A</option>
+        </select>
+      </div>
+
+      <div id="resultCount" class="result-count">Showing 0 exercises</div>
     </div>
 
-    <!-- LOADING / RESULTS -->
-    <div id="container" class="grid"></div>
+    <!-- MAIN GRID CONTAINER -->
+    <div id="container" class="grid">
+      <div class="loading-spinner">Loading exercises...</div>
+    </div>
+
+    <!-- MODERN MODAL -->
+    <div id="exerciseModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <h2 id="modalTitle">Exercise Name</h2>
+        <div class="modal-body" id="modalBody">
+          <!-- Instructions go here -->
+        </div>
+      </div>
+    </div>
 
   </div>
 
