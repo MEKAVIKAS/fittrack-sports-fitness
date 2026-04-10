@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FitTrack - Premium Sports & Fitness Activity Explorer</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- Using FontAwesome for icons -->
+  <link rel="stylesheet" href="/style.css" />
+  <!-- PWA Support -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <!-- Fonts & Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
@@ -50,8 +53,19 @@
 
     <!-- MAIN GRID CONTAINER -->
     <div id="container" class="grid">
-      <div class="loading-spinner">Loading exercises...</div>
+      <!-- Cards will be injected here -->
     </div>
+
+    <!-- ENHANCED LOADING INDICATOR -->
+    <div id="loadingIndicator" class="loading-area hidden">
+      <div class="spinner"></div>
+      <p>Fetching more exercises...</p>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop" class="back-to-top" title="Back to Top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
 
     <!-- MODERN MODAL -->
     <div id="exerciseModal" class="modal-overlay">
@@ -66,7 +80,7 @@
 
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="/script.js"></script>
 
 </body>
 </html>
